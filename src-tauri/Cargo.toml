@@ -1,6 +1,6 @@
 [package]
 name = "app-escritores"
-version = "0.1.0"
+version = "0.2.0"
 description = "Taller del escritor: app personal para escribir y construir mundos"
 edition = "2021"
 

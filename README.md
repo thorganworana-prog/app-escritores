@@ -28,6 +28,24 @@ Cada cambio en `main` compila la app en GitHub Actions y la deja en **Releases**
 La app no está firmada por Apple: la primera vez, haz clic derecho sobre ella → **Abrir** → **Abrir**.
 Si macOS dice que está dañada, ejecuta en Terminal: `xattr -cr "/Applications/Taller del escritor.app"`.
 
+## Móvil (Android) y sincronización
+
+La misma app funciona en Android. Cada cambio compila un `.apk` en GitHub Actions y lo publica
+en **Releases** («Taller del escritor para Android»). Se firma siempre con la misma clave
+(`src-tauri/android/taller.keystore`), así que cada versión se instala encima de la anterior.
+
+El Mac y el móvil se sincronizan a través de un **repositorio privado de datos** en GitHub
+(por ejemplo `taller-datos`), con un token de acceso limitado a ese repositorio:
+
+- Cada proyecto es una carpeta con `datos.json` (fichas, escenas, eventos y borrados) e `imagenes/`.
+- Gana el cambio más reciente de cada objeto. Si una escena se editó en los dos dispositivos
+  sin sincronizar, la versión perdedora se guarda como «copia en conflicto».
+- Se sincroniza al abrir el proyecto, un minuto después de cada cambio, al salir de la app
+  y con el botón «Sincronizar». Cada sincronización es un commit: el historial sirve de copia de seguridad.
+
+Configuración: menú **Sincronización** en el Mac (cuenta + conectar el proyecto) y, en el móvil,
+la pantalla de inicio (misma cuenta → descargar el proyecto).
+
 ## Desarrollo
 
 ```bash

@@ -8,7 +8,7 @@ import { TIPOS_FICHA, type CampoDef, type Ficha, type TipoCampo, type TipoFicha 
 import { useAutoguardado, useProyecto } from "../store";
 
 export function FichasView({ seleccion, onSeleccion }: { seleccion?: string; onSeleccion(id?: string): void }) {
-  const { fichas, guardar } = useProyecto();
+  const { fichas, guardar, revision } = useProyecto();
   const [tipo, setTipo] = useState<TipoFicha>("personaje");
   const [busca, setBusca] = useState("");
   const [editandoCampos, setEditandoCampos] = useState(false);
@@ -31,7 +31,7 @@ export function FichasView({ seleccion, onSeleccion }: { seleccion?: string; onS
   };
 
   return (
-    <div className="dos-columnas">
+    <div className={`dos-columnas${actual || editandoCampos ? " con-seleccion" : ""}`}>
       <aside className="lista">
         <div className="pestanas">
           {TIPOS_FICHA.map((t) => (
@@ -58,10 +58,15 @@ export function FichasView({ seleccion, onSeleccion }: { seleccion?: string; onS
         </div>
       </aside>
       <section className="detalle">
+        {(actual || editandoCampos) && (
+          <button className="volver" onClick={() => (onSeleccion(undefined), setEditandoCampos(false))}>
+            ← Fichas
+          </button>
+        )}
         {editandoCampos ? (
           <EditorCampos tipo={tipo} />
         ) : actual ? (
-          <EditorFicha key={actual.id} ficha={actual} onBorrada={() => onSeleccion(undefined)} />
+          <EditorFicha key={actual.id + revision} ficha={actual} onBorrada={() => onSeleccion(undefined)} />
         ) : (
           <p className="vacio">Elige una ficha o crea una nueva.</p>
         )}

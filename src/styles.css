@@ -148,3 +148,83 @@ ul.simple { margin: 0; padding-left: 18px; grid-column: 1 / -1; }
 .ajustes h2 { font-family: Georgia, serif; font-weight: normal; font-size: 20px; }
 .ajustes label { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
 .ajustes label > span { width: 200px; color: var(--tenue); }
+
+/* --- Sincronización --- */
+.ok { color: #3d7a3a; }
+.fila-botones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cuenta { display: flex; flex-direction: column; gap: 4px; max-width: 520px; }
+.cuenta details { margin-bottom: 10px; color: var(--tenue); }
+.cuenta details ol { padding-left: 20px; line-height: 1.5; }
+.cuenta summary { cursor: pointer; color: var(--acento); }
+.ajustes h3 { font-size: 15px; margin: 0 0 10px; }
+.ajustes code { background: var(--acento-suave); padding: 1px 4px; border-radius: 4px; }
+.estado-sync { background: transparent; color: var(--tenue); font-size: 12px; padding: 4px 8px; text-align: left; }
+.estado-sync.con-error { color: var(--peligro); }
+.pie-sync { margin-top: 8px; }
+.gira { display: inline-block; animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.cabecera-movil, .volver, .lateral .corto { display: none; }
+
+/* --- Inicio en el móvil --- */
+.inicio.movil { padding: 24px 18px calc(24px + env(safe-area-inset-bottom)); }
+.tarjetas { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.tarjeta { width: 100%; text-align: left; padding: 14px 16px; font-size: 16px; font-family: Georgia, serif; }
+
+/* --- Pantallas estrechas (móvil) --- */
+@media (max-width: 760px) {
+  :root { font-size: 15px; }
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+  }
+  .cabecera-movil {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+    background: var(--papel); border-bottom: 1px solid var(--linea);
+  }
+  .cabecera-movil .proyecto { flex: 1; font-family: Georgia, serif; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cabecera-movil .icono { font-size: 20px; }
+  .lateral {
+    grid-row: 3; flex-direction: row; padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    border-right: 0; border-top: 1px solid var(--linea); gap: 0;
+  }
+  .lateral .largo { display: none; }
+  .lateral .corto { display: inline; }
+  .lateral > button { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; justify-content: center; font-size: 11.5px; padding: 8px 2px; }
+  .lateral > button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+  .lateral .contador, .lateral .proyecto, .lateral .proximamente, .lateral .cerrar, .lateral .aviso, .lateral .pie-sync, .lateral .error { display: none; }
+  main { grid-row: 2; min-height: 0; overflow: hidden; }
+
+  .dos-columnas { grid-template-columns: minmax(0, 1fr); height: 100%; }
+  .dos-columnas > * { min-width: 0; }
+  .dos-columnas > .detalle { display: none; }
+  .dos-columnas.con-seleccion > .lista { display: none; }
+  .dos-columnas.con-seleccion > .detalle { display: block; }
+  .lista { border-right: 0; }
+  .lista li { padding: 10px 8px; }
+  .menu-fila { visibility: visible; }
+  .volver { display: inline-block; background: transparent; color: var(--acento); padding: 4px 0 10px; }
+  .detalle { padding: 12px 14px 24px; }
+
+  .escena { height: auto; min-height: 100%; }
+  .escena header { flex-wrap: wrap; gap: 6px 12px; margin-bottom: 8px; }
+  .escena header .titulo { flex: 1 1 100%; font-size: 22px; }
+  .escena header .tenue { flex: 1; font-size: 12px; }
+  .barra .separa { display: none; }
+  .barra button { white-space: nowrap; }
+  .cronologia .barra button { white-space: nowrap; }
+  .cuerpo-escena { grid-template-columns: 1fr; }
+  .papel { padding: 16px 14px; min-height: 60vh; }
+  .papel .tiptap { font-size: 18px; }
+  .notas textarea { min-height: 120px; }
+  .barra { overflow-x: auto; flex-wrap: nowrap; }
+  .barra .check { display: none; }
+
+  fieldset { grid-template-columns: 1fr; }
+  .ajustes { height: 100%; padding: 14px; }
+  .ajustes label { flex-direction: column; align-items: stretch; gap: 4px; }
+  .ajustes label > span { width: auto; }
+  .ficha header { flex-wrap: wrap; }
+  input, select, textarea { font-size: 16px; } /* evita el zoom automático al escribir */
+}

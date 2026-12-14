@@ -45,3 +45,23 @@ export async function guardarArchivo(nombreSugerido: string, bytes: Uint8Array, 
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return true;
 }
+
+/** La app corre en el móvil (Android). Allí no hay selector de carpetas: los proyectos viven dentro de la app. */
+export const esMovil = enTauri && /Android|iPhone|iPad/i.test(navigator.userAgent);
+
+/** Carpeta donde el móvil guarda sus proyectos (una subcarpeta por proyecto). */
+export async function carpetaProyectosMovil(): Promise<string> {
+  const { appDataDir, join } = await import("@tauri-apps/api/path");
+  const { mkdir } = await import("@tauri-apps/plugin-fs");
+  const dir = await join(await appDataDir(), "proyectos");
+  await mkdir(dir, { recursive: true });
+  return dir;
+}
+
+export async function listarProyectosMovil(): Promise<{ carpeta: string; ruta: string }[]> {
+  const { join } = await import("@tauri-apps/api/path");
+  const { readDir } = await import("@tauri-apps/plugin-fs");
+  const base = await carpetaProyectosMovil();
+  const entradas = await readDir(base);
+  return Promise.all(entradas.filter((e) => e.isDirectory).map(async (e) => ({ carpeta: e.name, ruta: await join(base, e.name) })));
+}
