@@ -18,7 +18,7 @@ const ALTO_FILA = 26;
 const MARGEN_IZQ = 130;
 
 export function CronologiaView({ onAbrirFicha }: { onAbrirFicha(id: string): void }) {
-  const { eventos, fichas, info, guardar } = useProyecto();
+  const { eventos, fichas, info, guardar, revision } = useProyecto();
   const cal = info.calendario;
   const [sel, setSel] = useState<string>();
   const [vidas, setVidas] = useState(true);
@@ -62,7 +62,7 @@ export function CronologiaView({ onAbrirFicha }: { onAbrirFicha(id: string): voi
   const actual = eventos.find((e) => e.id === sel);
 
   return (
-    <div className="dos-columnas">
+    <div className={`dos-columnas${actual ? " con-seleccion" : ""}`}>
       <aside className="lista">
         <input className="buscar" placeholder="Filtrar por título o carril…" value={filtro} onChange={(e) => setFiltro(e.target.value)} />
         <ul>
@@ -81,6 +81,11 @@ export function CronologiaView({ onAbrirFicha }: { onAbrirFicha(id: string): voi
         </div>
       </aside>
       <section className="detalle cronologia">
+        {actual && (
+          <button className="volver" onClick={() => setSel(undefined)}>
+            ← Eventos
+          </button>
+        )}
         <div className="barra">
           <button onClick={() => setZoom((z) => z / 2)}>− Alejar</button>
           <button onClick={() => setZoom(1)}>Ajustar</button>
@@ -90,7 +95,7 @@ export function CronologiaView({ onAbrirFicha }: { onAbrirFicha(id: string): voi
           </label>
         </div>
         <LineaDeTiempo cal={cal} marcas={marcas} zoom={zoom} sel={sel} onClick={(m) => (m.automatica ? onAbrirFicha(m.id) : setSel(m.id))} />
-        {actual ? <EditorEvento key={actual.id} evento={actual} onBorrado={() => setSel(undefined)} /> : <p className="vacio">Elige un evento o crea uno nuevo.</p>}
+        {actual ? <EditorEvento key={actual.id + revision} evento={actual} onBorrado={() => setSel(undefined)} /> : <p className="vacio">Elige un evento o crea uno nuevo.</p>}
       </section>
     </div>
   );

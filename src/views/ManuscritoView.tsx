@@ -9,7 +9,7 @@ import { exportarWord } from "../export/word";
 import { useAutoguardado, useProyecto } from "../store";
 
 export function ManuscritoView() {
-  const { capitulos, escenas, guardar, borrar, info } = useProyecto();
+  const { capitulos, escenas, guardar, borrar, info, revision } = useProyecto();
   const [sel, setSel] = useState<string>();
   const [abiertos, setAbiertos] = useState<Record<string, boolean>>({});
   const caps = [...capitulos].sort((a, b) => a.orden - b.orden);
@@ -58,7 +58,7 @@ export function ManuscritoView() {
   };
 
   return (
-    <div className="dos-columnas">
+    <div className={`dos-columnas${actual ? " con-seleccion" : ""}`}>
       <aside className="lista arbol">
         <div className="cabecera-lista">
           <strong>{total.toLocaleString("es")} palabras</strong>
@@ -109,8 +109,13 @@ export function ManuscritoView() {
         </div>
       </aside>
       <section className="detalle">
+        {actual && (
+          <button className="volver" onClick={() => setSel(undefined)}>
+            ← Capítulos
+          </button>
+        )}
         {actual ? (
-          <EditorEscena key={actual.id} escena={actual} capitulo={capitulos.find((c) => c.id === actual.capituloId)!} onBorrada={() => setSel(undefined)} />
+          <EditorEscena key={actual.id + revision} escena={actual} capitulo={capitulos.find((c) => c.id === actual.capituloId)!} onBorrada={() => setSel(undefined)} />
         ) : (
           <p className="vacio">{caps.length ? "Elige una escena para escribir." : "Empieza creando un capítulo."}</p>
         )}
